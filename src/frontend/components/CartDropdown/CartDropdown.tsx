@@ -7,6 +7,7 @@ import { CypressFields } from '../../utils/Cypress';
 import { IProductCartItem } from '../../types/Cart';
 import ProductPrice from '../ProductPrice';
 import * as S from './CartDropdown.styled';
+import { t } from '../../utils/i18n';
 
 interface IProps {
   isOpen: boolean;
@@ -36,11 +37,11 @@ const CartDropdown = ({ productList, isOpen, onClose }: IProps) => {
     <S.CartDropdown ref={ref} data-cy={CypressFields.CartDropdown}>
       <div>
         <S.Header>
-          <S.Title>Shopping Cart</S.Title>
-          <span onClick={onClose}>Close</span>
+          <S.Title>{t('Shopping Cart')}</S.Title>
+          <span onClick={onClose}>{t('Close')}</span>
         </S.Header>
         <S.ItemList>
-          {!productList.length && <S.EmptyCart>Your shopping cart is empty</S.EmptyCart>}
+          {!productList.length && <S.EmptyCart>{t('Your shopping cart is empty')}</S.EmptyCart>}
           {productList.map(
             ({ quantity, product: { name, picture, id, priceUsd = { nanos: 0, currencyCode: 'USD', units: 0 } } }) => (
               <S.Item key={id} data-cy={CypressFields.CartDropdownItem}>
@@ -48,7 +49,7 @@ const CartDropdown = ({ productList, isOpen, onClose }: IProps) => {
                 <S.ItemDetails>
                   <S.ItemName>{name}</S.ItemName>
                   <ProductPrice price={priceUsd} />
-                  <S.ItemQuantity>Quantity: {quantity}</S.ItemQuantity>
+                  <S.ItemQuantity>{t('Quantity:')} {quantity}</S.ItemQuantity>
                 </S.ItemDetails>
               </S.Item>
             )
@@ -56,7 +57,7 @@ const CartDropdown = ({ productList, isOpen, onClose }: IProps) => {
         </S.ItemList>
       </div>
       <Link href="/cart">
-        <S.CartButton data-cy={CypressFields.CartGoToShopping}>Go to Shopping Cart</S.CartButton>
+        <S.CartButton data-cy={CypressFields.CartGoToShopping}>{t('Go to Shopping Cart')}</S.CartButton>
       </Link>
     </S.CartDropdown>
   ) : null;

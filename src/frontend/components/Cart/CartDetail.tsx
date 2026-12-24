@@ -10,6 +10,7 @@ import SessionGateway from '../../gateways/Session.gateway';
 import { useCart } from '../../providers/Cart.provider';
 import { useCurrency } from '../../providers/Currency.provider';
 import * as S from '../../styles/Cart.styled';
+import { t } from '../../utils/i18n';
 
 const { userId } = SessionGateway.getSession();
 
@@ -66,9 +67,9 @@ const CartDetail = () => {
     <S.Container>
       <div>
         <S.Header>
-          <S.CarTitle>Shopping Cart</S.CarTitle>
+          <S.CarTitle>{t('Shopping Cart')}</S.CarTitle>
           <S.EmptyCartButton onClick={emptyCart} $type="link">
-            Empty Cart
+            {t('Empty Cart')}
           </S.EmptyCartButton>
         </S.Header>
         <CartItems productList={items} />

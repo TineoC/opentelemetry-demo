@@ -3,6 +3,7 @@
 
 import Link from 'next/link';
 import * as S from './Banner.styled';
+import { t } from '../../utils/i18n';
 
 const Banner = () => {
   return (
@@ -11,8 +12,8 @@ const Banner = () => {
         <S.BannerImg />
       </S.ImageContainer>
       <S.TextContainer>
-        <S.Title>The best telescopes to see the world closer</S.Title>
-        <Link href="#hot-products"><S.GoShoppingButton>Go Shopping</S.GoShoppingButton></Link>
+        <S.Title>{t('The best telescopes to see the world closer')}</S.Title>
+        <Link href="#hot-products"><S.GoShoppingButton>{t('Go Shopping')}</S.GoShoppingButton></Link>
       </S.TextContainer>
     </S.Banner>
   );

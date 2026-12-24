@@ -20,6 +20,7 @@ import AdProvider from '../../../providers/Ad.provider';
 import { useCart } from '../../../providers/Cart.provider';
 import * as S from '../../../styles/ProductDetail.styled';
 import { useCurrency } from '../../../providers/Currency.provider';
+import { t } from '../../../utils/i18n';
 
 const quantityOptions = new Array(10).fill(0).map((_, i) => i + 1);
 
@@ -66,7 +67,7 @@ const ProductDetail: NextPage = () => {
       contextKeys={[...new Set(categories)]}
     >
       <Head>
-        <title>Otel Demo - Product</title>
+        <title>{t('Otel Demo - Product')}</title>
       </Head>
       <Layout>
         <S.ProductDetail data-cy={CypressFields.ProductDetail}>
@@ -78,7 +79,7 @@ const ProductDetail: NextPage = () => {
               <S.ProductPrice>
                 <ProductPrice price={priceUsd} />
               </S.ProductPrice>
-              <S.Text>Quantity</S.Text>
+              <S.Text>{t('Quantity')}</S.Text>
               <Select
                 data-cy={CypressFields.ProductQuantity}
                 onChange={event => setQuantity(+event.target.value)}
@@ -91,7 +92,7 @@ const ProductDetail: NextPage = () => {
                 ))}
               </Select>
               <S.AddToCart data-cy={CypressFields.ProductAddToCart} onClick={onAddItem}>
-                <Image src="/icons/Cart.svg" height="15" width="15" alt="cart" /> Add To Cart
+                <Image src="/icons/Cart.svg" height="15" width="15" alt="cart" /> {t('Add To Cart')}
               </S.AddToCart>
             </S.Details>
           </S.Container>

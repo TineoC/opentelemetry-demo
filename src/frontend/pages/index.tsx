@@ -12,6 +12,7 @@ import ApiGateway from '../gateways/Api.gateway';
 import Banner from '../components/Banner';
 import { CypressFields } from '../utils/Cypress';
 import { useCurrency } from '../providers/Currency.provider';
+import { t } from '../utils/i18n';
 
 const Home: NextPage = () => {
   const { selectedCurrency } = useCurrency();
@@ -23,7 +24,7 @@ const Home: NextPage = () => {
   return (
     <Layout>
       <Head>
-        <title>Otel Demo - Home</title>
+        <title>{t('Otel Demo - Home')}</title>
       </Head>
       <S.Home data-cy={CypressFields.HomePage}>
         <Banner />
@@ -32,7 +33,7 @@ const Home: NextPage = () => {
             <S.Content>
               <S.HotProducts>
                 <S.HotProductsTitle data-cy={CypressFields.HotProducts} id="hot-products">
-                  Hot Products
+                  {t('Hot Products')}
                 </S.HotProductsTitle>
                 <ProductList productList={productList} />
               </S.HotProducts>

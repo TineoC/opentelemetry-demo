@@ -14,6 +14,7 @@ import Recommendations from '../../../../components/Recommendations';
 import AdProvider from '../../../../providers/Ad.provider';
 import * as S from '../../../../styles/Checkout.styled';
 import { IProductCheckout } from '../../../../types/Cart';
+import { t } from '../../../../utils/i18n';
 
 const Checkout: NextPage = () => {
   const { query } = useRouter();
@@ -25,13 +26,13 @@ const Checkout: NextPage = () => {
       contextKeys={[...new Set(items.flatMap(({ item }) => item.product.categories))]}
     >
       <Head>
-        <title>Otel Demo - Checkout</title>
+        <title>{t('Otel Demo - Checkout')}</title>
       </Head>
       <Layout>
         <S.Checkout>
           <S.Container>
-            <S.Title>Your order is complete!</S.Title>
-            <S.Subtitle>We&apos;ve sent you a confirmation email.</S.Subtitle>
+            <S.Title>{t('Your order is complete!')}</S.Title>
+            <S.Subtitle>{t("We've sent you a confirmation email.")}</S.Subtitle>
 
             <S.ItemList>
               {items.map(checkoutItem => (
@@ -45,7 +46,7 @@ const Checkout: NextPage = () => {
 
             <S.ButtonContainer>
               <Link href="/">
-                <Button type="submit">Continue Shopping</Button>
+                <Button type="submit">{t('Continue Shopping')}</Button>
               </Link>
             </S.ButtonContainer>
           </S.Container>
