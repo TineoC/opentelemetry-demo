@@ -25,6 +25,7 @@ COPY ./src/frontend/types/ types/
 COPY ./src/frontend/utils/enums/ utils/enums/
 COPY ./src/frontend/utils/hooks/ utils/hooks/
 COPY ./src/frontend/utils/telemetry/ utils/telemetry/
+COPY ./src/frontend/utils/i18n.ts utils/i18n.ts
 COPY ./src/frontend/utils/imageLoader.js utils/imageLoader.js
 COPY ./src/frontend/utils/Request.ts utils/Request.ts
 

@@ -11,6 +11,7 @@ import { IProductCartItem } from '../../types/Cart';
 import ProductPrice from '../ProductPrice';
 import CartItem from './CartItem';
 import * as S from './CartItems.styled';
+import { t } from '../../utils/i18n';
 
 interface IProps {
   productList: IProductCartItem[];
@@ -56,10 +57,10 @@ const CartItems = ({ productList, shouldShowPrice = true }: IProps) => {
   return (
     <S.CartItems>
       <S.CardItemsHeader>
-        <label>Product</label>
-        <label>Quantity</label>
-        <label>Price</label>
-        <label>Total</label>
+        <label>{t('Product')}</label>
+        <label>{t('Quantity')}</label>
+        <label>{t('Price')}</label>
+        <label>{t('Total')}</label>
       </S.CardItemsHeader>
       {productList.map(({ productId, product, quantity }) => (
         <CartItem key={productId} product={product} quantity={quantity} onQuantityChange={updateItemQuantity} />
@@ -67,11 +68,11 @@ const CartItems = ({ productList, shouldShowPrice = true }: IProps) => {
       {shouldShowPrice && (
         <>
           <S.DataRow>
-            <span>Shipping</span>
+            <span>{t('Shipping')}</span>
             <ProductPrice price={shippingConst} />
           </S.DataRow>
           <S.DataRow>
-            <S.TotalText>Total</S.TotalText>
+            <S.TotalText>{t('Total')}</S.TotalText>
             <S.TotalText>
               <ProductPrice price={total} />
             </S.TotalText>

@@ -6,6 +6,7 @@ import SessionGateway from '../../gateways/Session.gateway';
 import { CypressFields } from '../../utils/enums/CypressFields';
 import PlatformFlag from '../PlatformFlag';
 import useClientValue from '../../utils/hooks/useClientValue';
+import { t } from '../../utils/i18n';
 
 const currentYear = new Date().getFullYear();
 
@@ -17,13 +18,13 @@ const Footer = () => {
   return (
     <S.Footer>
       <div>
-        <p>This website is hosted for demo purpose only. It is not an actual shop.</p>
+        <p>{t('This website is hosted for demo purpose only. It is not an actual shop.')}</p>
         <p>
           <span data-cy={CypressFields.SessionId}>session-id: {sessionId}</span>
         </p>
       </div>
       <p>
-        @ {currentYear} OpenTelemetry (<a href="https://github.com/open-telemetry/opentelemetry-demo">Source Code</a>)
+        @ {currentYear} OpenTelemetry (<a href="https://github.com/open-telemetry/opentelemetry-demo">{t('Source Code')}</a>)
       </p>
       <PlatformFlag />
     </S.Footer>
