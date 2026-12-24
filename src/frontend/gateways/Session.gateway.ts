@@ -2,16 +2,18 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { v4 } from 'uuid';
+import { defaultCurrency } from '../utils/i18n';
 
 interface ISession {
   userId: string;
   currencyCode: string;
 }
 
-const sessionKey = 'session';
+// One session per currency, because several regions can share one address.
+const sessionKey = `session-${defaultCurrency}`;
 const defaultSession = {
   userId: v4(),
-  currencyCode: 'USD',
+  currencyCode: defaultCurrency,
 };
 
 const SessionGateway = () => ({

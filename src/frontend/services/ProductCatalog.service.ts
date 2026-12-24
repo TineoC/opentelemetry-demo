@@ -4,6 +4,7 @@
 import ProductCatalogGateway from '../gateways/rpc/ProductCatalog.gateway';
 import CurrencyGateway from '../gateways/rpc/Currency.gateway';
 import { Money } from '../protos/demo';
+import { localizeProduct } from '../utils/i18n';
 
 const defaultCurrencyCode = 'USD';
 
@@ -21,7 +22,7 @@ const ProductCatalogService = () => ({
         const priceUsd = await this.getProductPrice(product.priceUsd!, currencyCode);
 
         return {
-          ...product,
+          ...localizeProduct(product),
           priceUsd,
         };
       })
@@ -31,7 +32,7 @@ const ProductCatalogService = () => ({
     const product = await ProductCatalogGateway.getProduct(id);
 
     return {
-      ...product,
+      ...localizeProduct(product),
       priceUsd: await this.getProductPrice(product.priceUsd!, currencyCode),
     };
   },

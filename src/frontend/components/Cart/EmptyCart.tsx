@@ -4,16 +4,17 @@
 import Link from 'next/link';
 import Button from '../Button';
 import * as S from '../../styles/Cart.styled';
+import { t } from '../../utils/i18n';
 
 const EmptyCart = () => {
   return (
     <S.EmptyCartContainer>
-      <S.Title>Your shopping cart is empty!</S.Title>
-      <S.Subtitle>Items you add to your shopping cart will appear here.</S.Subtitle>
+      <S.Title>{t('Your shopping cart is empty!')}</S.Title>
+      <S.Subtitle>{t('Items you add to your shopping cart will appear here.')}</S.Subtitle>
 
       <S.ButtonContainer>
         <Link href="/">
-          <Button type="submit">Continue Shopping</Button>
+          <Button type="submit">{t('Continue Shopping')}</Button>
         </Link>
       </S.ButtonContainer>
     </S.EmptyCartContainer>

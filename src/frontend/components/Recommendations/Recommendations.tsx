@@ -5,6 +5,7 @@ import { CypressFields } from '../../utils/enums/CypressFields';
 import { useAd } from '../../providers/Ad.provider';
 import ProductCard from '../ProductCard';
 import * as S from './Recommendations.styled';
+import { t } from '../../utils/i18n';
 
 const Recommendations = () => {
   const { recommendedProductList } = useAd();
@@ -16,7 +17,7 @@ const Recommendations = () => {
   return (
     <S.Recommendations data-cy={CypressFields.RecommendationList}>
       <S.TitleContainer>
-        <S.Title>You May Also Like</S.Title>
+        <S.Title>{t('You May Also Like')}</S.Title>
       </S.TitleContainer>
       <S.ProductList>
         {recommendedProductList.map(product => (

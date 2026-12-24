@@ -10,6 +10,7 @@ import CartDetail from '../../components/Cart/CartDetail';
 import EmptyCart from '../../components/Cart/EmptyCart';
 import { useCart } from '../../providers/Cart.provider';
 import AdProvider from '../../providers/Ad.provider';
+import { t } from '../../utils/i18n';
 
 const Cart: NextPage = () => {
   const {
@@ -22,7 +23,7 @@ const Cart: NextPage = () => {
       contextKeys={[...new Set(items.flatMap(({ product }) => product.categories))]}
     >
       <Head>
-        <title>Otel Demo - Cart</title>
+        <title>{t('Otel Demo - Cart')}</title>
       </Head>
       <Layout>
         <S.Cart>

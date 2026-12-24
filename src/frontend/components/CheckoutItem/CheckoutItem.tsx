@@ -8,6 +8,7 @@ import { Address } from '../../protos/demo';
 import { IProductCheckoutItem } from '../../types/Cart';
 import ProductPrice from '../ProductPrice';
 import * as S from './CheckoutItem.styled';
+import { t } from '../../utils/i18n';
 
 interface IProps {
   checkoutItem: IProductCheckoutItem;
@@ -32,27 +33,27 @@ const CheckoutItem = ({
         <S.ItemImage src={"/images/products/" + picture} alt={name}/>
         <S.Details>
           <S.ItemName>{name}</S.ItemName>
-          <p>Quantity: {quantity}</p>
+          <p>{t('Quantity:')} {quantity}</p>
           <p>
-            Total: <ProductPrice price={cost} />
+            {t('Total:')} <ProductPrice price={cost} />
           </p>
         </S.Details>
       </S.ItemDetails>
       <S.ShippingData>
-        <S.ItemName>Shipping Data</S.ItemName>
-        <p>Street: {streetAddress}</p>
-        {!isCollapsed && <S.SeeMore onClick={() => setIsCollapsed(true)}>See More</S.SeeMore>}
+        <S.ItemName>{t('Shipping Data')}</S.ItemName>
+        <p>{t('Street:')} {streetAddress}</p>
+        {!isCollapsed && <S.SeeMore onClick={() => setIsCollapsed(true)}>{t('See More')}</S.SeeMore>}
         {isCollapsed && (
           <>
-            <p>City: {city}</p>
-            <p>State: {state}</p>
-            <p>Zip Code: {zipCode}</p>
-            <p>Country: {country}</p>
+            <p>{t('City:')} {city}</p>
+            <p>{t('State:')} {state}</p>
+            <p>{t('Zip Code:')} {zipCode}</p>
+            <p>{t('Country:')} {country}</p>
           </>
         )}
       </S.ShippingData>
       <S.Status>
-        <Image src="/icons/Check.svg" alt="check" height="14" width="16" /> <span>Done</span>
+        <Image src="/icons/Check.svg" alt="check" height="14" width="16" /> <span>{t('Done')}</span>
       </S.Status>
     </S.CheckoutItem>
   );
