@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { useCallback } from 'react';
 import CartItems from '../CartItems';
 import CheckoutForm from '../CheckoutForm';
+import PromoCode from './PromoCode';
 import { IFormData } from '../CheckoutForm/CheckoutForm';
 import SessionGateway from '../../gateways/Session.gateway';
 import { useCart } from '../../providers/Cart.provider';
@@ -74,6 +75,7 @@ const CartDetail = () => {
         </S.Header>
         <CartItems productList={items} />
       </div>
+      <PromoCode />
       <CheckoutForm onSubmit={onPlaceOrder} />
     </S.Container>
   );
